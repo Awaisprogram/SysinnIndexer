@@ -60,7 +60,7 @@ export function IntegrationsView() {
     api
       .googleStatus()
       .then((res) => active && setGsc({ ...res, loaded: true }))
-      .catch(() => active && setGsc({ loaded: true, connected: false, needsReconnect: false, email: null, properties: [] }));
+      .catch(() => active && setGsc({ loaded: true, connected: false, needsReconnect: false, canSubmitSitemaps: false, email: null, properties: [] }));
     return () => {
       active = false;
     };
@@ -107,7 +107,7 @@ export function IntegrationsView() {
     run(async () => {
       if (!window.confirm("Disconnect Google Search Console? Scheduled inspections will stop.")) return;
       await api.googleDisconnect();
-      setGsc({ loaded: true, connected: false, needsReconnect: false, email: null, properties: [] });
+      setGsc({ loaded: true, connected: false, needsReconnect: false, canSubmitSitemaps: false, email: null, properties: [] });
       await refresh();
     });
 

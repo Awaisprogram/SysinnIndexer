@@ -23,7 +23,7 @@ import { recordInspection } from "./inspection";
 import { fetchRobots, runSeoHealthCheck, type RobotsLookup } from "./seo-audit";
 
 type QueueItem = typeof processingQueue.$inferSelect;
-type QueueAction = "gsc_inspect" | "indexnow_submit" | "seo_audit";
+type QueueAction = "gsc_inspect" | "indexnow_submit" | "seo_audit" | "indexing_api";
 
 export interface BatchResult {
   claimed: number;
